@@ -1,199 +1,651 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Together – Your love story, second by second</title>
-<meta name="claude:search" content="Landing page for Together, a couples app that counts the time you have spent together. Shows three phone mockups of the app on a deep purple background with magenta glow, plus Android download buttons. Similar to a modern app showcase page.">
+<meta name="description" content="Together helps you count your time together, celebrate milestones, and keep your love story close.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07010f">
 <meta name="color-scheme" content="dark">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-:root{--bg:#07010f;--bg2:#1b0733;--mag:#ff3fb8;--pur:#9a4dff;--lav:#d9b8ff;--text:#fff;--muted:#b9a6cf;
- --brand:linear-gradient(90deg,#ff3fb8,#9a4dff);box-sizing:border-box;
- padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{
+ --bg:#07010f;
+ --bg2:#1b0733;
+ --mag:#ff3fb8;
+ --pur:#9a4dff;
+ --lav:#d9b8ff;
+ --text:#fff;
+ --muted:#b9a6cf;
+ --brand:linear-gradient(90deg,#ff3fb8,#9a4dff);
+ box-sizing:border-box;
+ padding-top:env(safe-area-inset-top,0px);
+ padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 *,*::before,*::after{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--text);font-family:"Albert Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-.page{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;
- background:radial-gradient(60% 45% at 50% 0%,rgba(255,63,184,.28),transparent 70%),radial-gradient(50% 40% at 95% 90%,rgba(154,77,255,.25),transparent 70%),linear-gradient(180deg,var(--bg2),var(--bg) 70%)}
-.spark{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.6;animation:tw 3s ease-in-out infinite}
+body{
+ background:var(--bg);
+ color:var(--text);
+ font-family:"Albert Sans",system-ui,sans-serif;
+ -webkit-font-smoothing:antialiased;
+ overflow-x:hidden;
+}
+.page{
+ position:relative;
+ min-height:100svh;
+ display:flex;
+ flex-direction:column;
+ overflow:hidden;
+ background:
+ radial-gradient(60% 45% at 50% 0%,rgba(255,63,184,.28),transparent 70%),
+ radial-gradient(50% 40% at 95% 90%,rgba(154,77,255,.25),transparent 70%),
+ linear-gradient(180deg,var(--bg2),var(--bg) 70%);
+}
+.spark{
+ position:absolute;
+ width:4px;height:4px;
+ border-radius:50%;
+ background:#fff;
+ opacity:.6;
+ animation:tw 3s ease-in-out infinite;
+ pointer-events:none;
+}
 @keyframes tw{50%{opacity:.1;transform:scale(.6)}}
-header{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:18px 28px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.03em}
+
+header{
+ position:relative;z-index:3;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:18px 28px;
+}
+.brand{
+ display:flex;align-items:center;gap:10px;
+ font-weight:800;font-size:22px;letter-spacing:-.03em;
+}
 .brand svg{width:34px;height:32px}
-.brand span,.grad{background:var(--brand);-webkit-background-clip:text;background-clip:text;color:transparent}
-.btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 26px;border-radius:18px;font:600 16px "Albert Sans",sans-serif;color:#fff;text-decoration:none;cursor:pointer;border:1px solid rgba(255,255,255,.35);background:var(--brand);box-shadow:0 10px 30px rgba(255,63,184,.35);transition:transform .2s,box-shadow .2s}
+.brand span,.grad{
+ background:var(--brand);
+ -webkit-background-clip:text;background-clip:text;
+ color:transparent;
+}
+.btn{
+ display:inline-flex;align-items:center;justify-content:center;gap:10px;
+ min-height:54px;padding:0 26px;
+ border-radius:18px;
+ font:600 16px "Albert Sans",sans-serif;
+ color:#fff;text-decoration:none;
+ cursor:pointer;
+ border:1px solid rgba(255,255,255,.35);
+ background:var(--brand);
+ box-shadow:0 10px 30px rgba(255,63,184,.35);
+ transition:transform .2s,box-shadow .2s;
+}
 .btn:hover{transform:translateY(-2px);box-shadow:0 14px 38px rgba(255,63,184,.5)}
-.btn.ghost{background:rgba(255,255,255,.08);box-shadow:none;border-color:rgba(255,255,255,.25);backdrop-filter:blur(12px)}
-.btn.sm{height:42px;padding:0 18px;font-size:14px;border-radius:14px}
-.btn svg{width:22px;height:22px}
-.soon{font-size:11px;font-weight:800;letter-spacing:.08em;padding:3px 10px;border-radius:99px;background:var(--brand)}
-.play:not([href]):hover{transform:none;box-shadow:none}
-.stage{position:relative;z-index:2;flex:1;display:flex;align-items:flex-end;justify-content:center;gap:2vw;padding:10px 20px 0}
+.btn:focus-visible{outline:3px solid white;outline-offset:4px}
+.btn.ghost{
+ background:rgba(255,255,255,.08);
+ box-shadow:none;
+ border-color:rgba(255,255,255,.25);
+ backdrop-filter:blur(12px);
+}
+.btn.sm{min-height:42px;padding:0 18px;font-size:14px;border-radius:14px}
+.btn svg{width:22px;height:22px;flex-shrink:0}
+.soon{
+ font-size:11px;font-weight:800;letter-spacing:.08em;
+ padding:3px 10px;border-radius:99px;background:var(--brand);
+}
+.stage{
+ position:relative;z-index:2;flex:1;
+ display:flex;align-items:flex-end;justify-content:center;
+ gap:2vw;padding:10px 20px 0;
+}
 .stage .phone:nth-child(2){margin-bottom:-24px}
-.cta{position:relative;z-index:3;text-align:center;padding:30px 20px 30px;background:linear-gradient(180deg,transparent,rgba(7,1,15,.92) 40%)}
-.cta h1{font-size:clamp(28px,4vw,46px);font-weight:700;letter-spacing:-.05em;line-height:1}
-.cta p{color:var(--muted);margin:10px 0 20px;font-size:15px}
+.cta{
+ position:relative;z-index:3;
+ text-align:center;padding:30px 20px 30px;
+ background:linear-gradient(180deg,transparent,rgba(7,1,15,.92) 40%);
+}
+.cta h1{
+ font-size:clamp(28px,4vw,46px);
+ font-weight:700;letter-spacing:-.05em;line-height:1.1;
+}
+.cta p{color:var(--muted);margin:10px 0 20px;font-size:15px;line-height:1.6}
 .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .credit{margin-top:18px;font-size:11px;color:rgba(185,166,207,.6)}
-#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);opacity:0;pointer-events:none;background:#1e0a33;border:1px solid rgba(255,255,255,.2);padding:12px 20px;border-radius:14px;font-size:14px;transition:.35s;z-index:99}
+#toast{
+ position:fixed;left:50%;
+ bottom:calc(24px + env(safe-area-inset-bottom,0px));
+ transform:translate(-50%,30px);
+ opacity:0;pointer-events:none;
+ background:#1e0a33;border:1px solid rgba(255,255,255,.2);
+ padding:12px 20px;border-radius:14px;
+ font-size:14px;transition:.35s;z-index:99;
+ width:max-content;max-width:calc(100% - 32px);
+ text-align:center;
+}
 #toast.on{opacity:1;transform:translate(-50%,0)}
-/* phone */
-.phone{--i:clamp(7px,1.1vw,11px);position:relative;aspect-ratio:390/844;width:clamp(250px,80vw,370px);border-radius:15%/6.9%;background:linear-gradient(145deg,#9a8fb0 0%,#4b3f60 18%,#1c1528 40%,#3a2f4e 62%,#171120 80%,#8a7ea0 100%);box-shadow:0 40px 90px rgba(0,0,0,.7),0 0 70px rgba(255,63,184,.18),inset 0 0 0 1px rgba(255,255,255,.28),inset 0 2px 2px rgba(255,255,255,.35);animation:up .9s cubic-bezier(.16,1,.3,1) both}
-.phone::before{content:"";position:absolute;inset:clamp(3px,.5vw,6px);border-radius:14.4%/6.7%;background:#000;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
-.phone::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 28%,rgba(255,255,255,0) 72%,rgba(255,255,255,.07) 100%);pointer-events:none;z-index:60}
-@media(min-width:768px){.phone{width:min(27vw,calc((100svh - 140px)/2.16),400px)}.stage{gap:1.5vw}}
-.screen{position:absolute;inset:var(--i);border-radius:12.6%/5.8%;overflow:hidden;background:var(--bg)}
-.screen::after{content:"";position:absolute;bottom:1.3%;left:50%;transform:translateX(-50%);width:34%;height:4px;border-radius:9px;background:rgba(255,255,255,.55);z-index:50}
-.island{position:absolute;top:2.2%;left:50%;transform:translateX(-50%);width:30%;height:3.6%;background:#000;border-radius:99px;z-index:50;box-shadow:0 0 0 1px rgba(255,255,255,.05)}
-.island::after{content:"";position:absolute;right:11%;top:50%;width:20%;aspect-ratio:1;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle at 35% 35%,#2f4a8a,#0a0f20 65%)}
-.sb{position:absolute;width:4px;background:linear-gradient(90deg,#8a7ea0,#3a2f4e 60%,#1c1528);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
-.sb.l{left:-4px;border-radius:3px 0 0 3px}.sb.r{right:-4px;border-radius:0 3px 3px 0;background:linear-gradient(270deg,#8a7ea0,#3a2f4e 60%,#1c1528)}
-.s{position:absolute;left:0;top:0;width:390px;height:844px;transform-origin:0 0;overflow:hidden;
- background:radial-gradient(90% 40% at 50% 0%,rgba(255,63,184,.3),transparent 70%),radial-gradient(70% 30% at 100% 100%,rgba(154,77,255,.3),transparent 70%),linear-gradient(180deg,#1b0733,#07010f)}
-.nav{position:absolute;top:20px;left:0;right:0;height:56px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;z-index:30}
-.nav .b{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;letter-spacing:-.03em}
+
+/* Phone mockups */
+.phone{
+ --i:clamp(7px,1.1vw,11px);
+ position:relative;aspect-ratio:390/844;
+ width:clamp(250px,80vw,370px);
+ border-radius:15%/6.9%;
+ background:linear-gradient(145deg,#9a8fb0 0%,#4b3f60 18%,#1c1528 40%,#3a2f4e 62%,#171120 80%,#8a7ea0 100%);
+ box-shadow:0 40px 90px rgba(0,0,0,.7),0 0 70px rgba(255,63,184,.18),inset 0 0 0 1px rgba(255,255,255,.28),inset 0 2px 2px rgba(255,255,255,.35);
+ animation:up .9s cubic-bezier(.16,1,.3,1) both;
+}
+.phone::before{
+ content:"";position:absolute;inset:clamp(3px,.5vw,6px);
+ border-radius:14.4%/6.7%;background:#000;
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);
+}
+.phone::after{
+ content:"";position:absolute;inset:0;border-radius:inherit;
+ background:linear-gradient(115deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 28%,rgba(255,255,255,0) 72%,rgba(255,255,255,.07) 100%);
+ pointer-events:none;z-index:60;
+}
+@media(min-width:768px){
+ .phone{width:min(27vw,calc((100svh - 140px)/2.16),400px)}
+ .stage{gap:1.5vw}
+}
+.screen{
+ position:absolute;inset:var(--i);
+ border-radius:12.6%/5.8%;overflow:hidden;background:var(--bg);
+}
+.screen::after{
+ content:"";position:absolute;bottom:1.3%;left:50%;
+ transform:translateX(-50%);
+ width:34%;height:4px;border-radius:9px;
+ background:rgba(255,255,255,.55);z-index:50;
+}
+.island{
+ position:absolute;top:2.2%;left:50%;transform:translateX(-50%);
+ width:30%;height:3.6%;background:#000;border-radius:99px;
+ z-index:50;box-shadow:0 0 0 1px rgba(255,255,255,.05);
+}
+.island::after{
+ content:"";position:absolute;right:11%;top:50%;
+ width:20%;aspect-ratio:1;transform:translateY(-50%);
+ border-radius:50%;background:radial-gradient(circle at 35% 35%,#2f4a8a,#0a0f20 65%);
+}
+.sb{
+ position:absolute;width:4px;
+ background:linear-gradient(90deg,#8a7ea0,#3a2f4e 60%,#1c1528);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.3);
+}
+.sb.l{left:-4px;border-radius:3px 0 0 3px}
+.sb.r{
+ right:-4px;border-radius:0 3px 3px 0;
+ background:linear-gradient(270deg,#8a7ea0,#3a2f4e 60%,#1c1528);
+}
+.s{
+ position:absolute;left:0;top:0;width:390px;height:844px;
+ transform-origin:0 0;overflow:hidden;
+ background:
+ radial-gradient(90% 40% at 50% 0%,rgba(255,63,184,.3),transparent 70%),
+ radial-gradient(70% 30% at 100% 100%,rgba(154,77,255,.3),transparent 70%),
+ linear-gradient(180deg,#1b0733,#07010f);
+}
+.nav{
+ position:absolute;top:20px;left:0;right:0;height:56px;
+ padding:0 20px;display:flex;align-items:center;
+ justify-content:space-between;z-index:30;
+}
+.nav .b{
+ display:flex;align-items:center;gap:8px;
+ font-weight:800;font-size:20px;letter-spacing:-.03em;
+}
 .nav .b svg{width:30px;height:28px}
-.nb{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.15);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.2)}
-.nb i{display:block;width:20px;height:2px;border-radius:2px;background:#fff;box-shadow:0 7px 0 -0 #fff;margin-bottom:7px;transform:translateY(3px)}
+.nb{
+ width:46px;height:46px;border-radius:14px;
+ display:grid;place-items:center;
+ background:rgba(255,255,255,.15);
+ backdrop-filter:blur(12px);
+ border:1px solid rgba(255,255,255,.2);
+}
 .nb.w{background:#fff}
 .lbl{color:rgba(255,255,255,.6);font-size:16px}
 .big{font-weight:400;letter-spacing:-.05em;line-height:.95;font-size:48px}
 .abs{position:absolute}
-.glass{background:rgba(20,10,35,.75);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(16px)}
-.tile{flex:1;text-align:center;padding:12px 0;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
-.tile b{display:block;font-size:26px;font-weight:700}.tile small{font-size:11px;color:var(--muted)}
-.ring{width:240px;height:240px;border-radius:50%;display:grid;place-items:center;position:relative}
-.ring::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#ff3fb8,#9a4dff,#d9b8ff,#9a4dff,#ff3fb8);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));animation:spin 7s linear infinite}
-.ring::after{content:"";position:absolute;inset:-40px;border-radius:50%;background:radial-gradient(circle,rgba(255,63,184,.4),transparent 65%);z-index:-1}
-.ring .in{width:212px;height:212px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center}
+.glass{
+ background:rgba(20,10,35,.75);
+ border:1px solid rgba(255,255,255,.12);
+ backdrop-filter:blur(16px);
+}
+.tile{
+ flex:1;text-align:center;padding:12px 0;border-radius:18px;
+ background:rgba(255,255,255,.07);
+ border:1px solid rgba(255,255,255,.12);
+}
+.tile b{display:block;font-size:26px;font-weight:700}
+.tile small{font-size:11px;color:var(--muted)}
+.ring{
+ width:240px;height:240px;border-radius:50%;
+ display:grid;place-items:center;position:relative;
+}
+.ring::before{
+ content:"";position:absolute;inset:0;border-radius:50%;
+ background:conic-gradient(#ff3fb8,#9a4dff,#d9b8ff,#9a4dff,#ff3fb8);
+ -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));
+ mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));
+ animation:spin 7s linear infinite;
+}
+.ring::after{
+ content:"";position:absolute;inset:-40px;border-radius:50%;
+ background:radial-gradient(circle,rgba(255,63,184,.4),transparent 65%);
+ z-index:-1;
+}
+.ring .in{
+ width:212px;height:212px;border-radius:50%;
+ background:rgba(255,255,255,.08);display:grid;place-items:center;
+}
 .ring .in svg{width:150px;height:140px;animation:beat 1.6s ease-in-out infinite}
 .num{font-weight:600;letter-spacing:-.06em;line-height:.8}
-.fade{background:linear-gradient(to bottom,#fff 0%,rgba(255,255,255,.4) 50%,transparent 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.chip{padding:10px 16px;border-radius:99px;font-size:14px;font-weight:500;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.fade{
+ background:linear-gradient(to bottom,#fff 0%,rgba(255,255,255,.4) 50%,transparent 90%);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.chip{
+ padding:10px 16px;border-radius:99px;font-size:14px;font-weight:500;
+ background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);
+}
 .chip.on{background:var(--brand);border-color:transparent}
-.bar{height:8px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}.bar i{display:block;height:100%;width:84%;background:var(--brand);border-radius:9px}
-@keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
-@keyframes sc{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+.bar{height:8px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar i{display:block;height:100%;width:84%;background:var(--brand);border-radius:9px}
+
+@keyframes up{
+ from{opacity:0;transform:translateY(30px)}
+ to{opacity:1;transform:none}
+}
+@keyframes sc{
+ from{opacity:0;transform:scale(.92)}
+ to{opacity:1;transform:none}
+}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes beat{50%{transform:scale(1.07)}}
-@keyframes spd{0%{opacity:0;transform:translateX(-100%) skewX(-8deg);filter:blur(8px)}60%{opacity:1;transform:translateX(4%) skewX(-2deg);filter:blur(0)}100%{transform:none}}
-.up{animation:up .9s cubic-bezier(.16,1,.3,1) both}.sci{animation:sc 1s cubic-bezier(.16,1,.3,1) both}.spd{animation:spd .8s cubic-bezier(.16,1,.3,1) both}
-@media(max-width:767px){.stage{flex-direction:column;align-items:center;gap:50px;padding:20px}.stage .phone:nth-child(2){margin-bottom:0}}
+@keyframes spd{
+ 0%{opacity:0;transform:translateX(-100%) skewX(-8deg);filter:blur(8px)}
+ 60%{opacity:1;transform:translateX(4%) skewX(-2deg);filter:blur(0)}
+ 100%{transform:none}
+}
+.up{animation:up .9s cubic-bezier(.16,1,.3,1) both}
+.sci{animation:sc 1s cubic-bezier(.16,1,.3,1) both}
+.spd{animation:spd .8s cubic-bezier(.16,1,.3,1) both}
+
+@media(max-width:767px){
+ header{padding:16px 18px}
+ .stage{flex-direction:column;align-items:center;gap:50px;padding:20px}
+ .stage .phone:nth-child(2){margin-bottom:0}
+ .phone{width:min(82vw,350px)}
+ .cta{padding:35px 16px 28px}
+ .cta h1{font-size:clamp(27px,7vw,38px)}
+ .btn{min-height:50px;padding:0 20px;font-size:14px}
+}
+@media(max-width:360px){
+ .brand{font-size:19px}
+ .btn.sm{padding:0 13px}
+ .row{flex-direction:column;align-items:stretch}
+ .row .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation-duration:.01ms!important;
+  animation-iteration-count:1!important;
+  scroll-behavior:auto!important;
+  transition-duration:.01ms!important;
+ }
+}
 </style>
 </head>
+
 <body>
-<svg width="0" height="0" style="position:absolute"><defs>
-<linearGradient id="hg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ff5cc8"/><stop offset=".48" stop-color="#9b1fe0"/><stop offset=".49" stop-color="#c9a6ff"/><stop offset="1" stop-color="#d12aa8"/></linearGradient>
-<radialGradient id="h1" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffd1f0"/><stop offset=".45" stop-color="#ff4fbd"/><stop offset="1" stop-color="#a3158f"/></radialGradient>
-<radialGradient id="h2" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f1e6ff"/><stop offset=".45" stop-color="#b57bff"/><stop offset="1" stop-color="#6a1fc4"/></radialGradient>
-<linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#ff3fb8"/><stop offset="1" stop-color="#9a4dff"/></linearGradient>
-<symbol id="logo" viewBox="170 230 684 600"><path d="M512 805C282 642 186 510 220 388 250 280 402 250 512 362 622 250 774 280 804 388 838 510 742 642 512 805Z" fill="url(#hg)"/><path d="M512 380V805" stroke="#1a0630" stroke-width="12"/><circle cx="450" cy="322" r="66" fill="#1a0630" opacity=".6"/><circle cx="574" cy="322" r="66" fill="#1a0630" opacity=".6"/><circle cx="450" cy="322" r="56" fill="url(#h1)"/><circle cx="574" cy="322" r="56" fill="url(#h2)"/></symbol>
-</defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="hg" x1="0" x2="1" y1="0" y2="1">
+ <stop offset="0" stop-color="#ff5cc8"/>
+ <stop offset=".48" stop-color="#9b1fe0"/>
+ <stop offset=".49" stop-color="#c9a6ff"/>
+ <stop offset="1" stop-color="#d12aa8"/>
+</linearGradient>
+<radialGradient id="h1" cx=".35" cy=".3" r=".8">
+ <stop offset="0" stop-color="#ffd1f0"/>
+ <stop offset=".45" stop-color="#ff4fbd"/>
+ <stop offset="1" stop-color="#a3158f"/>
+</radialGradient>
+<radialGradient id="h2" cx=".35" cy=".3" r=".8">
+ <stop offset="0" stop-color="#f1e6ff"/>
+ <stop offset=".45" stop-color="#b57bff"/>
+ <stop offset="1" stop-color="#6a1fc4"/>
+</radialGradient>
+<linearGradient id="pg" x1="0" x2="1">
+ <stop offset="0" stop-color="#ff3fb8"/>
+ <stop offset="1" stop-color="#9a4dff"/>
+</linearGradient>
+<symbol id="logo" viewBox="170 230 684 600">
+ <path d="M512 805C282 642 186 510 220 388 250 280 402 250 512 362 622 250 774 280 804 388 838 510 742 642 512 805Z" fill="url(#hg)"/>
+ <path d="M512 380V805" stroke="#1a0630" stroke-width="12"/>
+ <circle cx="450" cy="322" r="66" fill="#1a0630" opacity=".6"/>
+ <circle cx="574" cy="322" r="66" fill="#1a0630" opacity=".6"/>
+ <circle cx="450" cy="322" r="56" fill="url(#h1)"/>
+ <circle cx="574" cy="322" r="56" fill="url(#h2)"/>
+</symbol>
+</defs>
+</svg>
 
 <div class="page">
- <i class="spark" style="top:12%;left:8%"></i><i class="spark" style="top:22%;right:10%;animation-delay:1s"></i><i class="spark" style="top:60%;left:4%;animation-delay:2s"></i><i class="spark" style="top:70%;right:6%;animation-delay:.5s"></i>
+ <i class="spark" style="top:12%;left:8%"></i>
+ <i class="spark" style="top:22%;right:10%;animation-delay:1s"></i>
+ <i class="spark" style="top:60%;left:4%;animation-delay:2s"></i>
+ <i class="spark" style="top:70%;right:6%;animation-delay:.5s"></i>
+
  <header>
-  <div class="brand"><svg><use href="#logo"/></svg><span>Together</span></div>
-  <a class="btn sm dl" href="#">Download</a>
+  <div class="brand">
+   <svg aria-hidden="true"><use href="#logo"/></svg>
+   <span>Together</span>
+  </div>
+  <a class="btn sm dl" href="#download">Download</a>
  </header>
 
  <main class="stage">
   <!-- Phone 1 -->
-  <div class="phone" style="animation-delay:.3s"><i class="sb l" style="top:19%;height:4.5%"></i><i class="sb l" style="top:26%;height:7.3%"></i><i class="sb l" style="top:35.5%;height:7.3%"></i><i class="sb r" style="top:30.8%;height:11.4%"></i>
-   <div class="screen"><i class="island"></i>
+  <div class="phone" style="animation-delay:.3s">
+   <i class="sb l" style="top:19%;height:4.5%"></i>
+   <i class="sb l" style="top:26%;height:7.3%"></i>
+   <i class="sb l" style="top:35.5%;height:7.3%"></i>
+   <i class="sb r" style="top:30.8%;height:11.4%"></i>
+   <div class="screen">
+    <i class="island"></i>
     <div class="s">
-     <div class="nav"><div class="b"><svg><use href="#logo"/></svg>Together</div><div style="display:flex;gap:8px"><div class="nb w"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1b0733" stroke-width="2.4"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></div><div class="nb"><div style="width:21px"><div style="height:2px;background:#fff;border-radius:2px;margin-bottom:5px"></div><div style="height:2px;width:10px;background:#fff;border-radius:2px"></div></div></div></div></div>
-     <div class="abs up" style="top:100px;left:20px;animation-delay:.3s"><div class="lbl">Our story</div><div class="big" style="color:#fff;margin-top:6px">Every moment<br>with you</div></div>
-     <div class="abs sci" style="top:270px;left:75px;animation-delay:.5s"><div class="ring"><div class="in"><svg><use href="#logo"/></svg></div></div></div>
-     <div class="abs up" style="top:560px;left:20px;right:20px;display:flex;gap:10px;animation-delay:.7s"><div class="tile"><b>2</b><small>Years</small></div><div class="tile"><b>3</b><small>Months</small></div><div class="tile"><b>22</b><small>Days</small></div></div>
-     <div class="abs spd" style="bottom:64px;left:20px;font-size:64px;font-weight:600;letter-spacing:-.05em;line-height:.82;animation-delay:.8s">Our<br><span class="grad">days</span></div>
-    </div></div></div>
+     <div class="nav">
+      <div class="b"><svg><use href="#logo"/></svg>Together</div>
+      <div style="display:flex;gap:8px">
+       <div class="nb w">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1b0733" stroke-width="2.4">
+         <path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/>
+        </svg>
+       </div>
+       <div class="nb">
+        <div style="width:21px">
+         <div style="height:2px;background:#fff;border-radius:2px;margin-bottom:5px"></div>
+         <div style="height:2px;width:10px;background:#fff;border-radius:2px"></div>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="abs up" style="top:100px;left:20px;animation-delay:.3s">
+      <div class="lbl">Our story</div>
+      <div class="big" style="color:#fff;margin-top:6px">Every moment<br>with you</div>
+     </div>
+     <div class="abs sci" style="top:270px;left:75px;animation-delay:.5s">
+      <div class="ring">
+       <div class="in"><svg><use href="#logo"/></svg></div>
+      </div>
+     </div>
+     <div class="abs up" style="top:560px;left:20px;right:20px;display:flex;gap:10px;animation-delay:.7s">
+      <div class="tile"><b>2</b><small>Years</small></div>
+      <div class="tile"><b>3</b><small>Months</small></div>
+      <div class="tile"><b>22</b><small>Days</small></div>
+     </div>
+     <div class="abs spd" style="bottom:64px;left:20px;font-size:64px;font-weight:600;letter-spacing:-.05em;line-height:.82;animation-delay:.8s">
+      Our<br><span class="grad">days</span>
+     </div>
+    </div>
+   </div>
+  </div>
 
   <!-- Phone 2 -->
-  <div class="phone" style="animation-delay:.5s"><i class="sb l" style="top:19%;height:4.5%"></i><i class="sb l" style="top:26%;height:7.3%"></i><i class="sb l" style="top:35.5%;height:7.3%"></i><i class="sb r" style="top:30.8%;height:11.4%"></i>
-   <div class="screen"><i class="island"></i>
+  <div class="phone" style="animation-delay:.5s">
+   <i class="sb l" style="top:19%;height:4.5%"></i>
+   <i class="sb l" style="top:26%;height:7.3%"></i>
+   <i class="sb l" style="top:35.5%;height:7.3%"></i>
+   <i class="sb r" style="top:30.8%;height:11.4%"></i>
+   <div class="screen">
+    <i class="island"></i>
     <div class="s">
-     <div class="nav"><div class="b"><svg><use href="#logo"/></svg>Together</div><div class="nb"><div style="width:21px"><div style="height:2px;background:#fff;border-radius:2px;margin-bottom:5px"></div><div style="height:2px;width:10px;background:#fff;border-radius:2px"></div></div></div></div>
-     <div class="abs up" style="top:100px;left:20px;animation-delay:.4s"><div class="lbl">Since</div><div class="big" style="color:#fff;margin-top:6px">14 February<br>2024</div></div>
+     <div class="nav">
+      <div class="b"><svg><use href="#logo"/></svg>Together</div>
+      <div class="nb">
+       <div style="width:21px">
+        <div style="height:2px;background:#fff;border-radius:2px;margin-bottom:5px"></div>
+        <div style="height:2px;width:10px;background:#fff;border-radius:2px"></div>
+       </div>
+      </div>
+     </div>
+     <div class="abs up" style="top:100px;left:20px;animation-delay:.4s">
+      <div class="lbl">Since</div>
+      <div class="big" style="color:#fff;margin-top:6px">14 February<br>2024</div>
+     </div>
      <div class="abs sci" style="top:270px;left:0;right:0;display:grid;place-items:center;animation-delay:.6s">
-      <svg width="230" height="230" viewBox="0 0 230 230"><circle cx="115" cy="115" r="100" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="12"/><circle cx="115" cy="115" r="100" fill="none" stroke="url(#pg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="528 628" transform="rotate(-90 115 115)"/><text x="115" y="118" text-anchor="middle" fill="#fff" font-size="54" font-weight="700" font-family="Albert Sans">84%</text><text x="115" y="148" text-anchor="middle" fill="#b9a6cf" font-size="14" font-family="Albert Sans">to 1,000 days</text></svg></div>
-     <div class="abs up" style="bottom:46px;left:20px;right:20px;animation-delay:.8s"><div class="lbl" style="margin-bottom:10px">Days together ♡</div>
+      <svg width="230" height="230" viewBox="0 0 230 230">
+       <circle cx="115" cy="115" r="100" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="12"/>
+       <circle cx="115" cy="115" r="100" fill="none" stroke="url(#pg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="528 628" transform="rotate(-90 115 115)"/>
+       <text x="115" y="118" text-anchor="middle" fill="#fff" font-size="54" font-weight="700" font-family="Albert Sans">84%</text>
+       <text x="115" y="148" text-anchor="middle" fill="#b9a6cf" font-size="14" font-family="Albert Sans">to 1,000 days</text>
+      </svg>
+     </div>
+     <div class="abs up" style="bottom:46px;left:20px;right:20px;animation-delay:.8s">
+      <div class="lbl" style="margin-bottom:10px">Days together ♡</div>
       <div class="num fade" style="font-size:104px" data-count="842" data-delay="800">0</div>
       <div class="num fade" style="font-size:104px;margin-top:8px" data-count="20208" data-delay="1000">0</div>
-      <div class="num grad" style="font-size:60px;margin-top:14px;background:linear-gradient(90deg,#ff3fb8,#d9b8ff);-webkit-background-clip:text;background-clip:text" data-count="1212480" data-delay="1200">0</div></div>
-    </div></div></div>
+      <div class="num grad" style="font-size:60px;margin-top:14px;background:linear-gradient(90deg,#ff3fb8,#d9b8ff);-webkit-background-clip:text;background-clip:text" data-count="1212480" data-delay="1200">0</div>
+     </div>
+    </div>
+   </div>
+  </div>
 
   <!-- Phone 3 -->
-  <div class="phone" style="animation-delay:.7s"><i class="sb l" style="top:19%;height:4.5%"></i><i class="sb l" style="top:26%;height:7.3%"></i><i class="sb l" style="top:35.5%;height:7.3%"></i><i class="sb r" style="top:30.8%;height:11.4%"></i>
-   <div class="screen"><i class="island"></i>
+  <div class="phone" style="animation-delay:.7s">
+   <i class="sb l" style="top:19%;height:4.5%"></i>
+   <i class="sb l" style="top:26%;height:7.3%"></i>
+   <i class="sb l" style="top:35.5%;height:7.3%"></i>
+   <i class="sb r" style="top:30.8%;height:11.4%"></i>
+   <div class="screen">
+    <i class="island"></i>
     <div class="s">
-     <div class="nav"><div class="b"><svg><use href="#logo"/></svg>Together</div><div class="nb"><div style="width:21px"><div style="height:2px;background:#fff;border-radius:2px;margin-bottom:5px"></div><div style="height:2px;width:10px;background:#fff;border-radius:2px"></div></div></div></div>
-     <div class="abs up" style="top:100px;left:20px;animation-delay:.3s"><div class="lbl">Next milestone</div><div class="big" style="color:#fff;margin-top:6px;font-size:52px">1,000<br>days</div></div>
-     <div class="abs up" style="top:262px;left:20px;animation-delay:.5s"><div class="lbl">Days to go ♡</div><div class="num grad" style="font-size:120px;margin-top:10px" data-count="158" data-delay="700">0</div></div>
-     <div class="abs up" style="top:430px;left:20px;right:20px;animation-delay:.7s"><div class="bar"><i></i></div>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:18px"><span class="chip on">✓ 100 days</span><span class="chip on">✓ 365 days</span><span class="chip on">✓ 500 days</span><span class="chip">1,000 days</span></div></div>
-     <div class="abs up" style="bottom:0;left:0;right:0;display:flex;animation-delay:.9s">
-      <div class="glass" style="width:50%;height:190px;border-radius:24px 24px 0 0;border-bottom:0;padding:14px"><div style="font-size:13px;color:rgba(255,255,255,.6)">Anniversary ♡</div><div class="num" style="font-size:100px;margin-top:22px">37</div><div style="font-size:12px;color:var(--lav);margin-top:6px">days left</div></div>
-      <div class="glass" style="width:50%;height:190px;border-radius:24px 24px 0 0;border-bottom:0;padding:14px"><div style="font-size:13px;color:rgba(255,255,255,.6)">Special date ♡</div><div class="num grad" style="font-size:100px;margin-top:22px">14</div><div style="font-size:12px;color:var(--lav);margin-top:6px">February 2024</div></div>
+     <div class="nav">
+      <div class="b"><svg><use href="#logo"/></svg>Together</div>
+      <div class="nb">
+       <div style="width:21px">
+        <div style="height:2px;background:#fff;border-radius:2px;margin-bottom:5px"></div>
+        <div style="height:2px;width:10px;background:#fff;border-radius:2px"></div>
+       </div>
+      </div>
      </div>
-    </div></div></div>
+     <div class="abs up" style="top:100px;left:20px;animation-delay:.3s">
+      <div class="lbl">Next milestone</div>
+      <div class="big" style="color:#fff;margin-top:6px;font-size:52px">1,000<br>days</div>
+     </div>
+     <div class="abs up" style="top:262px;left:20px;animation-delay:.5s">
+      <div class="lbl">Days to go ♡</div>
+      <div class="num grad" style="font-size:120px;margin-top:10px" data-count="158" data-delay="700">0</div>
+     </div>
+     <div class="abs up" style="top:430px;left:20px;right:20px;animation-delay:.7s">
+      <div class="bar"><i></i></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:18px">
+       <span class="chip on">✓ 100 days</span>
+       <span class="chip on">✓ 365 days</span>
+       <span class="chip on">✓ 500 days</span>
+       <span class="chip">1,000 days</span>
+      </div>
+     </div>
+     <div class="abs up" style="bottom:0;left:0;right:0;display:flex;animation-delay:.9s">
+      <div class="glass" style="width:50%;height:190px;border-radius:24px 24px 0 0;border-bottom:0;padding:14px">
+       <div style="font-size:13px;color:rgba(255,255,255,.6)">Anniversary ♡</div>
+       <div class="num" style="font-size:100px;margin-top:22px">37</div>
+       <div style="font-size:12px;color:var(--lav);margin-top:6px">days left</div>
+      </div>
+      <div class="glass" style="width:50%;height:190px;border-radius:24px 24px 0 0;border-bottom:0;padding:14px">
+       <div style="font-size:13px;color:rgba(255,255,255,.6)">Special date ♡</div>
+       <div class="num grad" style="font-size:100px;margin-top:22px">14</div>
+       <div style="font-size:12px;color:var(--lav);margin-top:6px">February 2024</div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
  </main>
 
  <section class="cta" id="download">
   <h1>Every moment with you <span class="grad">matters</span></h1>
   <p>Count your days, celebrate your milestones, and keep your story close.</p>
+
   <div class="row">
-   <a class="btn dl" href="#"><svg viewBox="0 0 24 24" fill="#fff"><path d="M17.6 9.5 19.3 6.6a.4.4 0 0 0-.7-.4l-1.7 3a10 10 0 0 0-9.8 0l-1.7-3a.4.4 0 0 0-.7.4l1.7 2.9A9.4 9.4 0 0 0 2.5 17h19a9.4 9.4 0 0 0-3.9-7.5zM8 14.6a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8zm8 0a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8z"/></svg>Download for Android</a>
-   <a class="btn ghost play" href="#"><svg viewBox="0 0 24 24" fill="#fff"><path d="M4 2.8v18.4a1 1 0 0 0 1.5.9L20 12 5.5 1.9A1 1 0 0 0 4 2.8z"/></svg>Google Play <span class="soon">SOON</span></a>
+   <a class="btn dl" href="#download" aria-label="Download Together for Android">
+    <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
+     <path d="M17.6 9.5 19.3 6.6a.4.4 0 0 0-.7-.4l-1.7 3a10 10 0 0 0-9.8 0l-1.7-3a.4.4 0 0 0-.7.4l1.7 2.9A9.4 9.4 0 0 0 2.5 17h19a9.4 9.4 0 0 0-3.9-7.5zM8 14.6a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8zm8 0a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8z"/>
+    </svg>
+    Download for Android
+   </a>
+
+   <a class="btn ghost play" href="#download" aria-label="Google Play coming soon">
+    <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
+     <path d="M4 2.8v18.4a1 1 0 0 0 1.5.9L20 12 5.5 1.9A1 1 0 0 0 4 2.8z"/>
+    </svg>
+    Google Play <span class="soon">SOON</span>
+   </a>
   </div>
+
   <div class="credit">Made with CODEXX ♡ by SHVEKOO</div>
  </section>
 </div>
-<div id="toast">Download link coming soon ♡</div>
+
+<div id="toast" role="status" aria-live="polite">Download link is unavailable right now ♡</div>
 
 <script>
-// ───── Put your links here ─────
-const DOWNLOAD_URL = "https://github.com/shadyayaad3-blip/Together/raw/refs/heads/main/Together-Final.apk";
- const PLAY_STORE_URL = "";  // Google Play link
-// ───────────────────────────────
+/* ==============================
+   TOGETHER WEBSITE CONFIGURATION
+============================== */
+
+const DOWNLOAD_URL = "https://github.com/shadyayaad3-blip/Together.apk/raw/refs/heads/main/Together-Final.apk";
+const PLAY_STORE_URL = "";
+
+/* ==============================
+   DOWNLOAD BUTTONS
+============================== */
 
 const toast = document.getElementById("toast");
-function wire(sel, url){
-  document.querySelectorAll(sel).forEach(a=>{
-    if(url){ a.href = url; a.target = "_blank"; a.rel = "noopener"; }
-    else a.addEventListener("click", e=>{ e.preventDefault(); toast.classList.add("on"); setTimeout(()=>toast.classList.remove("on"),2200); });
-  });
-}
-wire(".dl", DOWNLOAD_URL);
-if (PLAY_STORE_URL) wire(".play", PLAY_STORE_URL); else document.querySelectorAll(".play").forEach(a=>{a.removeAttribute("href");a.style.cursor="default";});
+let toastTimer;
 
-// scale each 390px screen to its phone
-function fit(){
-  document.querySelectorAll(".screen").forEach(sc=>{
-    const s = sc.querySelector(".s");
-    const k = sc.clientWidth/390;
-    s.style.transform = "scale(" + k + ")";
-    s.style.height = (sc.clientHeight/k) + "px";
-  });
+function showToast(message){
+ toast.textContent = message;
+ toast.classList.add("on");
+ clearTimeout(toastTimer);
+ toastTimer = setTimeout(()=>{
+  toast.classList.remove("on");
+ },2600);
 }
-addEventListener("resize", fit); fit();
-if (window.ResizeObserver) document.querySelectorAll(".screen").forEach(el=>new ResizeObserver(fit).observe(el));
 
-// count-up
-document.querySelectorAll("[data-count]").forEach(el=>{
-  const end = +el.dataset.count, delay = +el.dataset.delay || 0, dur = 2200;
+function setupDownloads(){
+ document.querySelectorAll(".dl").forEach(button=>{
+  button.href = DOWNLOAD_URL;
+  button.removeAttribute("target");
+  button.removeAttribute("rel");
+  button.setAttribute("download","Together-Final.apk");
+
+  button.addEventListener("click",event=>{
+   if(!DOWNLOAD_URL || !DOWNLOAD_URL.startsWith("https://")){
+    event.preventDefault();
+    showToast("Download link is unavailable right now ♡");
+   }
+  });
+ });
+
+ document.querySelectorAll(".play").forEach(button=>{
+  if(PLAY_STORE_URL){
+   button.href = PLAY_STORE_URL;
+   button.target = "_blank";
+   button.rel = "noopener noreferrer";
+   button.querySelector(".soon")?.remove();
+  }else{
+   button.removeAttribute("href");
+   button.setAttribute("aria-disabled","true");
+   button.style.cursor = "default";
+   button.addEventListener("click",event=>{
+    event.preventDefault();
+    showToast("Google Play version is coming soon ♡");
+   });
+  }
+ });
+}
+
+/* ==============================
+   RESPONSIVE PHONE MOCKUPS
+============================== */
+
+function fitPhones(){
+ document.querySelectorAll(".screen").forEach(screen=>{
+  const content = screen.querySelector(".s");
+  if(!content || !screen.clientWidth) return;
+
+  const scale = screen.clientWidth / 390;
+  content.style.transform = "scale(" + scale + ")";
+  content.style.height = (screen.clientHeight / scale) + "px";
+ });
+}
+
+let resizeObserver;
+
+function setupPhoneScaling(){
+ fitPhones();
+ window.addEventListener("resize",fitPhones,{passive:true});
+
+ if("ResizeObserver" in window){
+  resizeObserver = new ResizeObserver(fitPhones);
+  document.querySelectorAll(".screen").forEach(screen=>{
+   resizeObserver.observe(screen);
+  });
+ }
+}
+
+/* ==============================
+   ANIMATED COUNTERS
+============================== */
+
+function setupCounters(){
+ const counters = document.querySelectorAll("[data-count]");
+
+ counters.forEach(element=>{
+  const end = Number(element.dataset.count);
+  const delay = Number(element.dataset.delay) || 0;
+  const duration = 2200;
+
+  if(!Number.isFinite(end)) return;
+
   setTimeout(()=>{
-    const t0 = performance.now();
-    (function tick(now){
-      const p = Math.min((now - t0)/dur, 1), e = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(end*e).toLocaleString("en-US");
-      if(p < 1) requestAnimationFrame(tick);
-    })(t0);
-  }, delay);
+   const startTime = performance.now();
+
+   function update(now){
+    const progress = Math.min((now-startTime)/duration,1);
+    const eased = 1-Math.pow(1-progress,3);
+
+    element.textContent = Math.round(end*eased).toLocaleString("en-US");
+
+    if(progress<1){
+     requestAnimationFrame(update);
+    }
+   }
+
+   requestAnimationFrame(update);
+  },delay);
+ });
+}
+
+/* ==============================
+   INITIALIZE
+============================== */
+
+document.addEventListener("DOMContentLoaded",()=>{
+ setupDownloads();
+ setupPhoneScaling();
+ setupCounters();
 });
 </script>
 </body>
 </html>
+
